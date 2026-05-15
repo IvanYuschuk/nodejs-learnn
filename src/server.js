@@ -6,6 +6,7 @@ import { logger } from "./middleware/logger.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { notFoundHandler } from "./middleware/notFoundHandler.js";
 import studentsRoutes from "./routes/studentsRoutes.js";
+import { errors } from "celebrate";
 
 
 
@@ -24,8 +25,8 @@ app.use(cors({
 app.use(studentsRoutes);
 
 app.use(notFoundHandler);
-
 // Middleware для обробки помилок
+app.use(errors());
 app.use(errorHandler);
 
 // підключення до MongoDB
