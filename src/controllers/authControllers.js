@@ -46,7 +46,7 @@ export const loginUser = async (req, res) => {
 };
 
 export const logoutUser = async (req, res) => {
-    const { sessionId } = req.cooki es;
+    const { sessionId } = req.cookies;
 
     if (sessionId) {
         await Session.deleteOne({ _id: sessionId });
