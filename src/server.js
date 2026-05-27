@@ -6,7 +6,9 @@ import { logger } from "./middleware/logger.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { notFoundHandler } from "./middleware/notFoundHandler.js";
 import studentsRoutes from "./routes/studentsRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 import { errors } from "celebrate";
+import cookieParser from "cookie-parser";
 
 
 
@@ -20,8 +22,9 @@ app.use(cors({
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     origin: '*',
 }));
+app.use(cookieParser());
 
-
+app.use(authRoutes);
 app.use(studentsRoutes);
 
 app.use(notFoundHandler);
