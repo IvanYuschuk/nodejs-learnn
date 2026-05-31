@@ -7,7 +7,7 @@ export const getStudents = async (req, res) => {
 
   const skip = (page - 1) * perPage;
 
-  const studentsQuery = Student.find();
+  const studentsQuery = Student.find({userId: req.user._id});
   
   if (search) {
     studentsQuery.where({
@@ -43,25 +43,28 @@ export const getStudents = async (req, res) => {
 };
 
 export const getStudentById = async (req, res) => {
-    const { studentId } = req.params;
-    console.log(studentId);
-    const student = await Student.findById(studentId) ?? null;
-    console.log(student);
-    if (!student) {
-        throw createHttpError(404, 'Student not foundwpomwepomwpoevmwopev');
-     }
-    res.status(200).json(student);
+  const { studentId } = req.params;
+
+  const student = await Student.findOne({ _id: studentId, userId: req.user._id });
+
+  if (!student) {
+    throw createHttpError(404, 'Student not found');
+  }
+  res.status(200).json(student);
 };
 
 export const createStudent = async (req, res) => {
-  const body = req.body;
-  const student = await Student.create(body);
+  const student = await Student.create({
+    ...req.body,
+    userId: req.user._id,
+  });
   res.status(201).json(student);
 };
 
 export const deleteStudent = async (req, res) => {
   const { studentId } = req.params;
-  const student = await Student.findOneAndDelete({ _id: studentId });
+  const student = await Student.findOneAndDelete({ _id: studentId, userId: req.user._id });
+
   if (!student) {
     throw createHttpError(404, "Student not found");
   };
@@ -73,9 +76,10 @@ export const updateStudent = async (req, res) => {
   const { studentId } = req.params;
   const body = req.body;
   const student = await Student.findOneAndUpdate(
-    { _id: studentId },
+    { _id: studentId, userId: req.user._id },
     body,
     { returnDocument: "after" });
+  
   if (!student) {
     throw createHttpError(404, "Student not found");
   };

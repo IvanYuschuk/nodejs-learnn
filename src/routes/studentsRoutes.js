@@ -3,8 +3,11 @@ import { createStudent, getStudentById, updateStudent } from "../controllers/stu
 import { getStudents, deleteStudent } from "../controllers/studentsControllers.js";
 import { createStudentSchema, getStudentsSchema, studentIdSchema, updateStudentSchema } from "../validation/studentsValidation.js";
 import { celebrate } from "celebrate";
+import { authenticate } from "../middleware/authenticate.js";
 
 const router = Router();
+
+router.use("/students", authenticate);
 
 router.get("/students", celebrate(getStudentsSchema),getStudents);
 router.get("/students/:studentId",celebrate(studentIdSchema),  getStudentById);
