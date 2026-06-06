@@ -9,7 +9,7 @@ import studentsRoutes from "./routes/studentsRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import { errors } from "celebrate";
 import cookieParser from "cookie-parser";
-
+import userRoutes from "./routes/userRoutes.js";
 
 
 const app = express();
@@ -26,6 +26,7 @@ app.use(cookieParser());
 
 app.use(authRoutes);
 app.use(studentsRoutes);
+app.use(userRoutes);
 
 app.use(notFoundHandler);
 // Middleware для обробки помилок
